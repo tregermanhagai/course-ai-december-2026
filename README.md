@@ -117,6 +117,6 @@ Add a new SQL file to `supabase/migrations` with a later timestamp in its name, 
 ## Permissions
 
 - **Admin** (Avi) manages everything.
-- **Employee** sees only tasks assigned to them, with the related customer, project and garden plan. Employees never see prices, budgets or quotes.
+- **Employee** sees only tasks assigned to them, with the related project and garden plan. They see the customer's details only while they have an open task for that customer. Employees never see prices, budgets or quotes.
 
 The API checks the role, and Row Level Security enforces the same rules in the database.
