@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הפרויקט המתגלגל | AI Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #FAFBFD;
+    --ink: #14213D;
+    --ink-soft: #46516B;
+    --cobalt: #2447D6;
+    --teal: #0B8577;
+    --marker: #FFD23F;
+    --tint: #ECF0FB;
+    --line: #D5DBEA;
+    --display: "Frank Ruhl Libre", "David", "Times New Roman", serif;
+    --body: "IBM Plex Sans Hebrew", "Segoe UI", "Arial Hebrew", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  code, .ltr { direction: ltr; unicode-bidi: isolate; }
+  code {
+    font-family: var(--body);
+    font-weight: 600;
+    background: var(--tint);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: .94em;
+  }
+  a { color: var(--cobalt); }
+  a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 3px solid var(--cobalt);
+    outline-offset: 3px;
+  }
+
+  /* ---------- Hero ---------- */
+  header.hero {
+    background: var(--ink);
+    color: #fff;
+    padding: 72px 0 0;
+  }
+  .hero .course { font-weight: 600; color: var(--marker); margin: 0 0 12px; font-size: 1.05rem; }
+  .hero h1 {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(3rem, 9vw, 6.4rem);
+    line-height: 1.02;
+    margin: 0 0 28px;
+    letter-spacing: -.01em;
+  }
+  .hero .goal { max-width: 40em; font-size: 1.2rem; color: #DCE3F5; margin: 0 0 36px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 0 0 48px; padding: 0; list-style: none; }
+  .facts li { font-size: 1rem; color: #DCE3F5; }
+  .facts b { font-family: var(--display); font-size: 2.1rem; font-weight: 700; color: #fff; margin-inline-end: 8px; }
+
+  /* the flow: the one bold element */
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    background: var(--marker);
+    color: var(--ink);
+    border-radius: 14px 14px 0 0;
+    overflow: hidden;
+  }
+  .flow div {
+    padding: 22px 18px 24px;
+    position: relative;
+    border-inline-start: 2px solid var(--ink);
+  }
+  .flow div:first-child { border-inline-start: 0; }
+  .flow span { display: block; font-size: .9rem; font-weight: 600; opacity: .75; }
+  .flow strong { font-family: var(--display); font-size: 1.45rem; font-weight: 700; line-height: 1.2; }
+  .flow div:not(:last-child)::after {
+    content: "←";
+    position: absolute;
+    inset-inline-end: -15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px; height: 28px;
+    background: var(--ink);
+    color: var(--marker);
+    border-radius: 50%;
+    display: grid; place-items: center;
+    font-weight: 700;
+    z-index: 2;
+  }
+
+  /* ---------- Nav ---------- */
+  nav.toc {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(250, 251, 253, .95);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(6px);
+  }
+  nav.toc ul { display: flex; gap: 6px 22px; flex-wrap: wrap; list-style: none; margin: 0; padding: 12px 0; }
+  nav.toc a { text-decoration: none; color: var(--ink); font-weight: 600; font-size: .95rem; }
+  nav.toc a:hover { color: var(--cobalt); }
+
+  /* ---------- Sections ---------- */
+  section { padding: 64px 0 8px; scroll-margin-top: 56px; }
+  h2 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    line-height: 1.15;
+    margin: 0 0 18px;
+  }
+  h3 { font-size: 1.15rem; font-weight: 700; margin: 0 0 6px; }
+  p { margin: 0 0 16px; max-width: 42em; }
+  .lead { font-size: 1.12rem; }
+  ul.plain { margin: 0 0 16px; padding-inline-start: 22px; max-width: 42em; }
+  ul.plain li { margin-bottom: 6px; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 48px; align-items: start; }
+
+  .roles { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; margin-bottom: 14px; }
+  .roles div { padding: 18px 20px; }
+  .roles div + div { border-inline-start: 2px solid var(--ink); background: var(--tint); }
+  .roles p { margin: 0; font-size: .97rem; }
+
+  .note {
+    border-inline-start: 6px solid var(--marker);
+    background: #FFF8DC;
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    max-width: 42em;
+    margin: 18px 0;
+  }
+  .note p { margin: 0; }
+
+  /* stack table */
+  table.stack { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  table.stack th, table.stack td { text-align: start; vertical-align: top; padding: 16px 0; border-top: 1px solid var(--line); }
+  table.stack tr:last-child th, table.stack tr:last-child td { border-bottom: 1px solid var(--line); }
+  table.stack th { width: 11.5em; font-weight: 700; color: var(--cobalt); padding-inline-end: 20px; }
+
+  /* AI capabilities */
+  .ai { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border-top: 2px solid var(--ink); }
+  .ai article { padding: 22px 0 22px; border-bottom: 1px solid var(--line); }
+  .ai article:nth-child(odd) { padding-inline-end: 32px; }
+  .ai article:nth-child(even) { padding-inline-start: 32px; border-inline-start: 1px solid var(--line); }
+  .ai h3 { font-family: var(--display); font-size: 1.5rem; color: var(--teal); }
+  .ai .what { font-weight: 600; font-size: .93rem; color: var(--ink-soft); margin-bottom: 8px; }
+  .ai p { margin: 0; }
+
+  /* ---------- Track ---------- */
+  .track-wrap { margin: 28px 0 10px; }
+  .track { display: grid; grid-template-columns: repeat(18, 1fr); gap: 4px; }
+  .track a, .track span {
+    display: grid; place-items: center;
+    height: 54px;
+    border-radius: 6px;
+    background: var(--tint);
+    color: var(--ink-soft);
+    font-weight: 600;
+    text-decoration: none;
+    position: relative;
+  }
+  .track a {
+    background: var(--ink);
+    color: #fff;
+    font-family: var(--display);
+    font-size: 1.25rem;
+  }
+  .track a::before {
+    content: attr(data-ms);
+    position: absolute;
+    top: -26px;
+    inset-inline: -30px;
+    text-align: center;
+    font-family: var(--body);
+    font-size: .78rem;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .track a::after {
+    content: "";
+    position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%);
+    width: 22px; height: 5px; border-radius: 3px; background: var(--marker);
+  }
+  .track a:hover { background: var(--cobalt); }
+  .track-caption { font-size: .9rem; color: var(--ink-soft); margin-top: 18px; }
+
+  ol.milestones { list-style: none; margin: 30px 0 0; padding: 0; }
+  ol.milestones li {
+    display: grid;
+    grid-template-columns: 5.2em 11em 1fr;
+    gap: 8px 24px;
+    padding: 20px 14px;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 70px;
+    align-items: baseline;
+  }
+  ol.milestones li:last-child { border-bottom: 1px solid var(--line); }
+  ol.milestones li:target { background: #FFF8DC; box-shadow: inset -6px 0 0 var(--marker); }
+  ol.milestones .n { font-family: var(--display); font-size: 2.4rem; font-weight: 900; line-height: 1; color: var(--cobalt); }
+  ol.milestones .when { font-weight: 700; }
+  ol.milestones .what { margin: 0; max-width: none; }
+
+  /* ---------- Checklist ---------- */
+  .check { list-style: none; margin: 8px 0 0; padding: 0; max-width: 44em; }
+  .check li { border-top: 1px solid var(--line); }
+  .check li:last-child { border-bottom: 1px solid var(--line); }
+  .check label { display: flex; gap: 14px; align-items: flex-start; padding: 13px 4px; cursor: pointer; }
+  .check input { width: 22px; height: 22px; margin-top: 3px; accent-color: var(--teal); flex: none; }
+  .check input:checked + span { color: var(--ink-soft); text-decoration: line-through; }
+  .progress { font-weight: 700; color: var(--teal); margin: 12px 0 0; }
+
+  .grade {
+    background: var(--ink); color: #fff;
+    border-radius: 14px;
+    padding: 28px 30px;
+    margin: 34px 0 0;
+  }
+  .grade h3 { font-family: var(--display); font-size: 1.6rem; color: var(--marker); margin-bottom: 8px; }
+  .grade p { margin: 0; color: #DCE3F5; }
+
+  /* limits */
+  .limits { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 0 0 18px; }
+  .limits li { border: 2px solid var(--ink); border-radius: 999px; padding: 5px 16px; font-weight: 600; text-decoration: line-through; text-decoration-color: var(--cobalt); text-decoration-thickness: 2px; }
+
+  /* glossary */
+  dl.gloss { display: grid; grid-template-columns: 10.5em 1fr; gap: 0; margin: 8px 0 0; max-width: 46em; }
+  dl.gloss dt, dl.gloss dd { padding: 11px 0; border-top: 1px solid var(--line); margin: 0; }
+  dl.gloss dt { font-weight: 700; color: var(--cobalt); direction: ltr; text-align: right; padding-inline-end: 14px; }
+
+  /* story */
+  .story { display: grid; grid-template-columns: 1.15fr 1fr; gap: 36px 48px; align-items: start; }
+  .story .mess { list-style: none; margin: 0; padding: 0; border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; }
+  .story .mess li { padding: 13px 18px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 7.5em 1fr; gap: 12px; }
+  .story .mess li:first-child { border-top: 0; }
+  .story .mess b { color: var(--cobalt); }
+  .story .mess li.you { background: var(--marker); border-top: 2px solid var(--ink); }
+  .story .mess li.you b { color: var(--ink); }
+
+  /* businesses */
+  .biz { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; margin: 22px 0 0; border-top: 2px solid var(--ink); }
+  .biz article { padding: 18px 0 16px; border-bottom: 1px solid var(--line); }
+  .biz h3 { font-family: var(--display); font-size: 1.35rem; margin-bottom: 4px; }
+  .biz p { margin: 0 0 4px; font-size: .97rem; max-width: none; }
+  .biz .ask { color: var(--ink-soft); }
+  .biz .ask::before { content: "בקשה לדוגמה: "; font-weight: 700; color: var(--teal); }
+  .biz .twist::before { content: "מה מיוחד כאן: "; font-weight: 700; color: var(--cobalt); }
+
+  /* proof */
+  .proof { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; margin: 22px 0 0; border-top: 2px solid var(--ink); }
+  .proof article { padding: 18px 0 16px; border-bottom: 1px solid var(--line); }
+  .proof h3 { font-family: var(--display); font-size: 1.35rem; margin-bottom: 4px; }
+  .proof p { margin: 0 0 4px; font-size: .97rem; max-width: none; }
+  .proof .mod { font-weight: 700; font-size: .88rem; color: var(--teal); }
+  .video { border: 2px solid var(--ink); border-radius: 12px; padding: 22px 26px 12px; margin: 30px 0 0; max-width: 46em; }
+  .video h3 { font-family: var(--display); font-size: 1.45rem; }
+  .video ol { margin: 10px 0 12px; padding-inline-start: 22px; }
+  .video li { margin-bottom: 6px; }
+
+  .packbox { border: 2px solid var(--ink); border-radius: 12px; padding: 22px 26px 10px; margin: 22px 0 30px; }
+  .packbox h3 { font-family: var(--display); font-size: 1.45rem; }
+  .packbox p { max-width: none; }
+  .packbox table.stack th { width: 14em; color: var(--ink); }
+  .biz .dir { margin-top: 6px; }
+
+  footer { margin-top: 72px; padding: 28px 0 44px; border-top: 2px solid var(--ink); color: var(--ink-soft); font-size: .93rem; }
+
+  @media (max-width: 780px) {
+    body { font-size: 16px; }
+    header.hero { padding-top: 48px; }
+    .flow { grid-template-columns: 1fr; border-radius: 14px 14px 0 0; }
+    .flow div { border-inline-start: 0; border-top: 2px solid var(--ink); padding: 14px 18px 16px; }
+    .flow div:first-child { border-top: 0; }
+    .flow div:not(:last-child)::after { content: "↓"; inset-inline-end: 18px; top: auto; bottom: -15px; transform: none; }
+    .two, .roles, .ai, .story, .biz, .proof { grid-template-columns: 1fr; }
+    .roles div + div { border-inline-start: 0; border-top: 2px solid var(--ink); }
+    .ai article:nth-child(odd), .ai article:nth-child(even) { padding-inline: 0; border-inline-start: 0; }
+    .track { grid-template-columns: repeat(6, 1fr); row-gap: 38px; }
+    .track a::before { inset-inline: -12px; font-size: .72rem; }
+    ol.milestones li { grid-template-columns: 3.2em 1fr; }
+    ol.milestones .what { grid-column: 1 / -1; }
+    table.stack th { width: 7.5em; }
+    dl.gloss { grid-template-columns: 6.5em 1fr; }
+    nav.toc { position: static; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media print {
+    nav.toc { display: none; }
+    header.hero, .grade { background: #fff; color: #000; }
+    .hero .course, .grade h3 { color: #000; }
+    .hero .goal, .facts li, .facts b, .grade p { color: #000; }
+    section { padding-top: 28px; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="course">תוכנית AI Developer</p>
+    <h1>הפרויקט המתגלגל</h1>
+    <p class="goal">לאורך הקורס כל אחד ואחת מכם יפתחו מערכת עסקית אחת, עובדת ומבוססת AI, מהאפיון ועד הפריסה לענן. התשתית וההנחיות משותפות לכולם; העסק שונה אצל כל סטודנט.</p>
+    <ul class="facts">
+      <li><b>122</b>שעות</li>
+      <li><b>18</b>מודולים</li>
+      <li><b>5</b>אבני דרך</li>
+      <li><b>1</b>מערכת שלכם</li>
+    </ul>
+    <div class="flow" aria-label="התהליך העסקי שהמערכת תומכת בו">
+      <div><span>מתחילים מ־</span><strong>לקוח</strong></div>
+      <div><span>שמגיש</span><strong>בקשה</strong></div>
+      <div><span>שמקבלת</span><strong>הצעת מחיר</strong></div>
+      <div><span>שהופכת ל־</span><strong>הזמנה / פרויקט</strong></div>
+      <div><span>שמתפרקת ל־</span><strong>משימות וביצוע</strong></div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="תוכן העניינים">
+  <div class="wrap">
+    <ul>
+      <li><a href="#story">סיפור הרקע</a></li>
+      <li><a href="#build">מה בונים</a></li>
+      <li><a href="#businesses">עסקים לבחירה</a></li>
+      <li><a href="#stack">טכנולוגיות</a></li>
+      <li><a href="#ai">יכולות AI</a></li>
+      <li><a href="#milestones">אבני דרך</a></li>
+      <li><a href="#quality">איכות והגשה</a></li>
+      <li><a href="#proof">הוכחת הבנה</a></li>
+      <li><a href="#limits">גבולות</a></li>
+      <li><a href="#glossary">מילון</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="story">
+    <h2>סיפור הרקע</h2>
+    <div class="story">
+      <div>
+        <p class="lead">בעלת עסק קטן פונה אליכם. העסק עובד, יש לקוחות, יש שלושה או ארבעה עובדים. מה שאין זה סדר.</p>
+        <p>בקשות מלקוחות מגיעות בטלגרם, בטלפון ובמייל, ואף אחד לא יודע כמה מהן פתוחות כרגע. הצעות מחיר נכתבות בקובץ Word שמועתק מההצעה הקודמת, ולפעמים נשאר בו השם של הלקוח הקודם. מי עושה מה השבוע כתוב על לוח מחיק בכניסה.</p>
+        <p>בחודש שעבר לקוח חיכה שבועיים להצעת מחיר שאיש לא שלח, והזמין אצל המתחרה. שבוע אחר כך עובד התחיל עבודה לפי פרטים ישנים, כי העדכון נשאר בטלפון של הבעלים.</p>
+        <p>היא לא מחפשת מערכת ענקית. היא רוצה מקום אחד שבו רואים כל בקשה, כל הצעה, כל הזמנה וכל משימה, ועוזר AI שמכין טיוטת הצעת מחיר ועונה לעובדים על שאלות מתוך המחירון והנהלים של העסק.</p>
+        <p><b>אתם המפתחים שהיא שכרה.</b> ישבתם איתה לשיחת היכרות, והתמלול שלה מחכה לכם בתיקיית העסק. מכאן אתם מאפיינים את המערכת, בונים אותה ומעלים אותה לענן.</p>
+      </div>
+      <ul class="mess" aria-label="המצב היום בעסק">
+        <li><b>בקשות</b><span>טלגרם, טלפון, מייל</span></li>
+        <li><b>הצעות מחיר</b><span>קובץ Word מועתק</span></li>
+        <li><b>הזמנות</b><span>טבלת Excel של הבעלים</span></li>
+        <li><b>משימות</b><span>לוח מחיק בכניסה</span></li>
+        <li><b>ידע ונהלים</b><span>בראש של הבעלים</span></li>
+        <li class="you"><b>אחרי הקורס</b><span>מערכת אחת, שבניתם</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="build">
+    <h2>מה בונים?</h2>
+    <div class="two">
+      <div>
+        <p class="lead">מערכת לניהול עסק קטן אחד שאתם בוחרים מתוך <a href="#businesses">רשימת העסקים</a>. כולם עסקים שמקבלים בקשות מלקוחות ומבצעים עבודה בהזמנה.</p>
+        <p>כל המערכות בקורס תומכות באותו תהליך: לקוח, בקשה, הצעת מחיר, הזמנה או פרויקט, ומשימות לביצוע. את השדות, העיצוב והכללים העסקיים אתם מתאימים לעסק שבחרתם.</p>
+        <div class="note">
+          <p><b>לפני שמתחילים לבנות:</b> הרעיון והיקף ה־MVP (הגרסה המינימלית שעובדת) טעונים אישור מרצה.</p>
+        </div>
+      </div>
+      <div>
+        <h3>שני סוגי משתמשים</h3>
+        <div class="roles">
+          <div><h3>מנהל (Admin)</h3><p>רואה ומנהל את כל העסק.</p></div>
+          <div><h3>עובד (Employee)</h3><p>רואה ומבצע את מה שהוקצה לו.</p></div>
+        </div>
+        <p>ללקוחות העסק אין פורטל התחברות. הם מופיעים במערכת כרשומות, לא כמשתמשים.</p>
+        <h3>היכולות המרכזיות</h3>
+        <ul class="plain">
+          <li>ניהול לקוחות ובקשות</li>
+          <li>הכנת הצעות מחיר</li>
+          <li>הזמנות וחלוקת משימות</li>
+          <li>דשבורד עסקי</li>
+          <li>עוזר AI</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="businesses">
+    <h2>עסקים שאפשר לבחור</h2>
+    <p class="lead">בוחרים אחד מ־12 העסקים. לכל עסק יש תמלול של שיחה עם בעל/ת העסק, וממנו מתחילים.</p>
+    <div class="packbox">
+      <h3>שיחת הלקוח</h3>
+      <p>בתיקייה של כל עסק יש קובץ <code>client-conversation.md</code>: תמלול שיחה עם בעל/ת העסק על איך עובדים היום, איך מתמחרים, מי רשאי לראות מה, ומה מצפים מה־AI. ממנו כותבים את ה־PRD. זו שיחה ולא מסמך דרישות, אז לא כל מה שנאמר בה צריך להיבנות.</p>
+      <p>את נתוני הדמה אתם מייצרים בעצמכם: לקוחות, בקשות, הצעות מחיר והזמנות. הם צריכים להתאים למה שעולה מהשיחה, כלומר לסוג הלקוחות, לסוגי העבודות, לטווחי המחירים ולשמות העובדים.</p>
+    </div>
+    <div class="biz">
+      <article>
+        <h3>נגרייה לריהוט בהזמנה</h3>
+        <p class="ask">ארון קיר לחדר שינה, 2.40 מטר, דלתות הזזה.</p>
+        <p class="twist">המחיר נגזר ממידות, סוג עץ ופרזול. המשימות: מדידה, שרטוט, ייצור, התקנה.</p>
+        <p class="dir"><code>businesses/carpentry</code></p>
+      </article>
+      <article>
+        <h3>קייטרינג לאירועים</h3>
+        <p class="ask">ארוחת ערב ל־80 איש, חלבי, כולל שני מלצרים.</p>
+        <p class="twist">מחיר למנה כפול מספר סועדים, עם תוספות. תאריך האירוע הוא דדליין שאי אפשר להזיז.</p>
+        <p class="dir"><code>businesses/catering</code></p>
+      </article>
+      <article>
+        <h3>סטודיו לעיצוב גרפי</h3>
+        <p class="ask">מיתוג לעסק חדש: לוגו, כרטיס ביקור ותבנית לרשתות.</p>
+        <p class="twist">חבילות קבועות מול תמחור לפי שעות, וסבבי תיקונים שצריך לספור.</p>
+        <p class="dir"><code>businesses/graphic-design</code></p>
+      </article>
+      <article>
+        <h3>קבלן שיפוצים</h3>
+        <p class="ask">שיפוץ חדר אמבטיה כולל החלפת צנרת וריצוף.</p>
+        <p class="twist">הצעה ארוכה עם סעיפי חומרים ועבודה, ומשימות שתלויות זו בזו לפי סדר.</p>
+        <p class="dir"><code>businesses/renovations</code></p>
+      </article>
+      <article>
+        <h3>צלם אירועים</h3>
+        <p class="ask">צילום בר מצווה, סטילס ווידאו, כולל אלבום.</p>
+        <p class="twist">חבילות צילום, מקדמה, ושלב עריכה ומסירה שנמשך שבועות אחרי האירוע.</p>
+        <p class="dir"><code>businesses/event-photography</code></p>
+      </article>
+      <article>
+        <h3>בית דפוס ושילוט</h3>
+        <p class="ask">שלט חזית מואר לחנות ו־500 פליירים.</p>
+        <p class="twist">מחיר לפי כמות, גודל וחומר. אישור הגהה מהלקוח לפני שמתחילים להדפיס.</p>
+        <p class="dir"><code>businesses/print-signage</code></p>
+      </article>
+      <article>
+        <h3>סטודיו לעיצוב פנים</h3>
+        <p class="ask">תכנון סלון ומטבח לדירת 4 חדרים.</p>
+        <p class="twist">פרויקט ארוך בשלבים: פגישה, סקיצות, תוכנית עבודה, ליווי ספקים.</p>
+        <p class="dir"><code>businesses/interior-design</code></p>
+      </article>
+      <article>
+        <h3>גינון והקמת גינות</h3>
+        <p class="ask">הקמת גינה בחצר של 60 מ״ר עם מערכת השקיה.</p>
+        <p class="twist">הקמה חד־פעמית מול תחזוקה חודשית חוזרת, באותה מערכת.</p>
+        <p class="dir"><code>businesses/gardening</code></p>
+      </article>
+      <article>
+        <h3>התקנת מיזוג אוויר</h3>
+        <p class="ask">שלושה מזגנים עיליים בדירה, כולל תשתית.</p>
+        <p class="twist">ביקור מדידה לפני ההצעה, מלאי מכשירים, ושיבוץ צוותי התקנה לפי ימים.</p>
+        <p class="dir"><code>businesses/hvac</code></p>
+      </article>
+      <article>
+        <h3>קונדיטוריה לעוגות מעוצבות</h3>
+        <p class="ask">עוגת יום הולדת בשלוש קומות ל־40 איש, ללא אגוזים.</p>
+        <p class="twist">הזמנות קצרות ורבות, מגבלת קיבולת ליום, ודרישות מיוחדות שאסור לפספס.</p>
+        <p class="dir"><code>businesses/bakery</code></p>
+      </article>
+      <article>
+        <h3>מעבדת תיקוני מחשבים וטלפונים</h3>
+        <p class="ask">מחשב נייד שלא נדלק, צריך גם לשחזר קבצים.</p>
+        <p class="twist">ההצעה ניתנת רק אחרי אבחון, והלקוח מאשר או מוותר לפני התיקון.</p>
+        <p class="dir"><code>businesses/repair-lab</code></p>
+      </article>
+      <article>
+        <h3>חברת הובלות קטנה</h3>
+        <p class="ask">הובלת דירת 3 חדרים מקומה שלישית בלי מעלית.</p>
+        <p class="twist">מחיר לפי נפח, קומות ומרחק, ושיבוץ של משאית וצוות ליום מסוים.</p>
+        <p class="dir"><code>businesses/moving</code></p>
+      </article>
+    </div>
+    <h3 style="margin-top:28px">רוצים עסק אחר?</h3>
+    <p>אפשר רק באישור מרצה, ואז אתם כותבים בעצמכם שיחת לקוח מקבילה. העסק צריך לעמוד בתנאים האלה:</p>
+    <ul class="plain">
+      <li>כל עבודה מתחילה בבקשה של לקוח ומקבלת הצעת מחיר משלה.</li>
+      <li>אחרי האישור יש כמה משימות לביצוע, ולא רק מסירה של מוצר מהמדף.</li>
+      <li>יש לעסק מסמכים שאפשר לשאול עליהם שאלות: מחירון, נהלים, תנאי אחריות.</li>
+      <li>יש לפחות עובד אחד מלבד הבעלים, כך שלהרשאות יש משמעות.</li>
+    </ul>
+    <div class="note">
+      <p><b>פחות מתאים:</b> חנות, קיוסק, מסעדה או כל עסק שבו הלקוח משלם מחיר קבוע ומקבל מיד. אין שם בקשה, אין הצעת מחיר, והתהליך של הקורס לא יחזיק.</p>
+    </div>
+  </section>
+
+  <section id="stack">
+    <h2>הטכנולוגיות והתשתית</h2>
+    <table class="stack">
+      <tr>
+        <th scope="row">פיתוח</th>
+        <td><code>Claude Code</code> ו־<code>VS Code</code>. בצד השרת (Backend): <code>Python</code> ו־<code>FastAPI</code>. בצד המשתמש (Frontend): <code>HTML</code>, <code>CSS</code> ו־<code>JavaScript</code>.</td>
+      </tr>
+      <tr>
+        <th scope="row">מסד נתונים</th>
+        <td><code>Supabase</code>: <code>PostgreSQL</code>, <code>Auth</code>, <code>RLS</code> ו־<code>pgvector</code>. את הנתונים הסינתטיים אתם יוצרים בעצמכם, והם נבדקים אוטומטית.</td>
+      </tr>
+      <tr>
+        <th scope="row">ניהול קוד</th>
+        <td>מאגר <code>GitHub</code> אחד (Monorepo) עם התיקיות <code>frontend/</code> ו־<code>backend/</code>, הענפים <code>dev</code> ו־<code>main</code>, ו־<code>GitHub Actions</code> להרצת בדיקות.</td>
+      </tr>
+      <tr>
+        <th scope="row">סביבות</th>
+        <td><code>Railway</code> עם שתי סביבות, <code>dev</code> ו־<code>production</code>. בכל סביבה Frontend, Backend ופרויקט Supabase נפרד. שינויים במסד הנתונים מנוהלים ב־Migrations.</td>
+      </tr>
+      <tr>
+        <th scope="row">תרגול נוסף</th>
+        <td><code>Docker</code>, פריסת ה־Backend ל־<code>Google Cloud Run</code> והיכרות עם <code>Cloudflare</code>. אין חובה לרכוש דומיין אישי.</td>
+      </tr>
+    </table>
+    <div class="note">
+      <p><b>חשבון API ועלויות:</b> כל סטודנט עובד עם חשבון API אישי ואחראי לעלויות השימוש בו.</p>
+    </div>
+  </section>
+
+  <section id="ai">
+    <h2>יכולות ה־AI במערכת</h2>
+    <div class="ai">
+      <article>
+        <h3 class="ltr">LLM</h3>
+        <p class="what">מודל שפה שמבצע עבודה עסקית</p>
+        <p>יכולת עסקית פעילה בתוך המערכת, למשל יצירת טיוטה של הצעת מחיר.</p>
+      </article>
+      <article>
+        <h3 class="ltr">RAG</h3>
+        <p class="what">תשובות מתוך המסמכים של העסק</p>
+        <p>מענה לשאלות על סמך מסמכי העסק, עם הפניה למקור שממנו נלקחה התשובה.</p>
+      </article>
+      <article>
+        <h3 class="ltr">Agent + MCP</h3>
+        <p class="what">סוכן שמבצע פעולות, באישור המשתמש</p>
+        <p>סוכן עם פעולות עסקיות מבוקרות שדורשות אישור משתמש, ושרת MCP עם שני כלים לפחות.</p>
+      </article>
+      <article>
+        <h3 class="ltr">ML + Computer Vision</h3>
+        <p class="what">שני תרגילים נפרדים</p>
+        <p>תרגיל ML עם מודל מאומן ומוערך, ותרגיל YOLO נפרד. אין חובה לשלב אותם במוצר אם אין לכך צורך עסקי.</p>
+      </article>
+    </div>
+    <p style="margin-top:20px">את איכות רכיבי ה־AI מודדים באמצעות מערכי בדיקה משותפים לכל הכיתה.</p>
+  </section>
+
+  <section id="milestones">
+    <h2>איך לומדים ומתקדמים?</h2>
+    <p class="lead">המרצה בונה בהדרגה פרויקט דוגמה אחד. אתם מיישמים את אותם עקרונות בפרויקט האישי שלכם, בעזרת Starter Kit משותף שאין בו קוד עסקי מוכן.</p>
+    <p>הלמידה משלבת הדגמה ותרגול בכיתה עם כ־30–40 שעות של עבודה עצמאית מתוכננת.</p>
+
+    <div class="track-wrap">
+      <div class="track" aria-label="18 המודולים וחמש אבני הדרך">
+        <span>1</span>
+        <a href="#ms1" data-ms="אבן דרך 1" aria-label="מודול 2, אבן דרך 1">2</a>
+        <span>3</span><span>4</span><span>5</span><span>6</span>
+        <a href="#ms2" data-ms="אבן דרך 2" aria-label="מודול 7, אבן דרך 2">7</a>
+        <span>8</span><span>9</span><span>10</span><span>11</span>
+        <a href="#ms3" data-ms="אבן דרך 3" aria-label="מודול 12, אבן דרך 3">12</a>
+        <span>13</span><span>14</span><span>15</span>
+        <a href="#ms4" data-ms="אבן דרך 4" aria-label="מודול 16, אבן דרך 4">16</a>
+        <span>17</span>
+        <a href="#ms5" data-ms="אבן דרך 5" aria-label="מודול 18, אבן דרך 5">18</a>
+      </div>
+      <p class="track-caption">המספרים הם מודולי הקורס. לחיצה על מודול מסומן מובילה לאבן הדרך שלו.</p>
+    </div>
+
+    <ol class="milestones">
+      <li id="ms1">
+        <span class="n">1</span>
+        <span class="when">סוף מודול 2</span>
+        <p class="what">בחירת העסק, מסמך אפיון (PRD) על בסיס שיחת הלקוח, מודל נתונים וארכיטקטורה.</p>
+      </li>
+      <li id="ms2">
+        <span class="n">2</span>
+        <span class="when">סוף מודול 7</span>
+        <p class="what">Backend, מסד נתונים, התחברות, הרשאות ופריסה ראשונה לענן.</p>
+      </li>
+      <li id="ms3">
+        <span class="n">3</span>
+        <span class="when">סוף מודול 12</span>
+        <p class="what">מערכת עסקית מלאה: Frontend, בדיקות, CI/CD, אבטחה ושתי סביבות.</p>
+      </li>
+      <li id="ms4">
+        <span class="n">4</span>
+        <span class="when">סוף מודול 16</span>
+        <p class="what">שילוב LLM, RAG, Agent ו־MCP, והערכת מודל ה־ML.</p>
+      </li>
+      <li id="ms5">
+        <span class="n">5</span>
+        <span class="when">מודול 18</span>
+        <p class="what">מוצר פעיל, תיעוד, הדגמה והגשה סופית.</p>
+      </li>
+    </ol>
+    <div class="note">
+      <p>אבני הדרך הן נקודות בקרה. מי שמפגר באבן דרך צובר חוב שקשה לסגור בסוף.</p>
+    </div>
+  </section>
+
+  <section id="quality">
+    <h2>איכות והגשה</h2>
+    <div class="two">
+      <div>
+        <h3>מה נדרש לאורך הדרך</h3>
+        <ul class="plain">
+          <li>בדיקות אוטומטיות</li>
+          <li>בדיקות API והרשאות</li>
+          <li>לפחות תרחיש E2E אחד (בדיקה של תהליך מלא מקצה לקצה)</li>
+          <li>בדיקות לרכיבי ה־AI</li>
+          <li>אבטחה בסיסית</li>
+          <li>ניטור תקלות</li>
+        </ul>
+      </div>
+      <div>
+        <h3>תמיכה</h3>
+        <p>תמיכה ניתנת בהדרגה: קודם GitHub Issues, אחר כך עמיתים לכיתה, ולבסוף צוות ההוראה.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:28px">מה מגישים בסיום</h3>
+    <p>אפשר לסמן כאן מה כבר מוכן. הסימון נשמר בדפדפן שלכם בלבד.</p>
+    <ul class="check" id="checklist">
+      <li><label><input type="checkbox"><span>מערכת Production פעילה ב־Railway</span></label></li>
+      <li><label><input type="checkbox"><span>חשבונות בדיקה לצוות ההוראה (מנהל ועובד)</span></label></li>
+      <li><label><input type="checkbox"><span>Repository פרטי ב־GitHub עם גישה לצוות ההוראה</span></label></li>
+      <li><label><input type="checkbox"><span>תיעוד קצר ועדכני, כולל מודל איומים, רשומות ADR ו־runbook</span></label></li>
+      <li><label><input type="checkbox"><span>נתוני הדגמה</span></label></li>
+      <li><label><input type="checkbox"><span>סרטון הסבר בן 10–15 דקות, מוקלט ללא עזרת AI, עם ארבעת החלקים שמפורטים בהמשך</span></label></li>
+      <li><label><input type="checkbox"><span>הצגה חיה</span></label></li>
+    </ul>
+    <p class="progress" id="progress" aria-live="polite"></p>
+
+  </section>
+
+  <section id="proof">
+    <h2>מה מוכיח שהבנתם?</h2>
+    <p class="lead">את רוב הקוד כותב Claude Code. לכן מערכת שעובדת היא רק חצי מהעבודה. החצי השני הוא להראות שאתם מבינים מה נבנה, איפה זה עלול להישבר ואיך תדעו שזה קרה.</p>
+    <div class="proof">
+      <article>
+        <h3>מודל איומים</h3>
+        <p class="mod">מודול 11</p>
+        <p>מסמך קצר שממפה את נקודות הכניסה למערכת, גבולות האמון והנכסים שצריך להגן עליהם. לצידו בדיקת prompt injection אחת לפחות, ומדיניות כתובה: אילו פעולות של הסוכן דורשות אישור אדם.</p>
+      </article>
+      <article>
+        <h3>הרשאות גם ב־RAG</h3>
+        <p class="mod">מודול 15</p>
+        <p>העוזר מחזיר לעובד רק תשובות ממסמכים שמותר לו לראות. בודקים את זה כשני משתמשים שונים, מנהל ועובד, על אותה שאלה.</p>
+      </article>
+      <article>
+        <h3>רשומות החלטה (ADR)</h3>
+        <p class="mod">מודולים 2, 7 ו־12</p>
+        <p>שלוש רשומות קצרות לפחות: מה הוחלט, מה הייתה החלופה, למה, מה המחיר, ומתי כדאי לחזור להחלטה.</p>
+      </article>
+      <article>
+        <h3>מספרי הערכה לרכיבי ה־AI</h3>
+        <p class="mod">מודולים 14–16</p>
+        <p>ל־RAG: מערך בדיקה עם recall@k ונאמנות למקור. לסוכן: שיעור הצלחה במשימות ועלות למשימה. בדיקת רגרסיה אחת רצה ב־CI.</p>
+      </article>
+      <article>
+        <h3>תצפיתיות</h3>
+        <p class="mod">מודולים 9 ו־12</p>
+        <p>לוגים מובנים, נקודת קצה /health, ו־runbook: דף שמסביר מה עושים כשהמערכת נופלת. תרגלתם rollback פעם אחת לפחות ותיעדתם אותו.</p>
+      </article>
+      <article>
+        <h3>אבחון תקלה אמיתית</h3>
+        <p class="mod">לאורך כל הקורס</p>
+        <p>תקלה אחת שקרתה לכם בפרויקט, מתועדת: מה נשבר, אילו ראיות בדקתם, ואיך הגעתם לסיבה.</p>
+      </article>
+    </div>
+    <div class="video">
+      <h3>מה חייב להופיע בסרטון</h3>
+      <p>10–15 דקות של הקלטת מסך, בלי עזרת AI בזמן ההקלטה. ארבעה חלקים:</p>
+      <ol>
+        <li>בקשה אחת שאתם עוקבים אחריה מהדפדפן עד מסד הנתונים ובחזרה.</li>
+        <li>קובץ אחד מהפרויקט, מוסבר שורה אחרי שורה.</li>
+        <li>תקלה אחת: מה נשבר ואיך מצאתם את הסיבה.</li>
+        <li>מספרי ההערכה של רכיב ה־AI ומה הם אומרים.</li>
+      </ol>
+      <p>את ה־Repository בודקים מול הסרטון: מה שהסברתם צריך להיות מה שנמצא בקוד.</p>
+    </div>
+  </section>
+
+  <section id="limits">
+    <h2>גבולות הפרויקט</h2>
+    <p>הדברים הבאים אינם נדרשים. מותר להוסיף אותם רק אחרי שהליבה הושלמה.</p>
+    <ul class="limits">
+      <li>ERP מלא</li>
+      <li>סליקה</li>
+      <li>אפליקציית מובייל</li>
+      <li>Multi-Tenancy</li>
+      <li>אינטגרציות עסקיות חיצוניות</li>
+    </ul>
+    <h3>ומה אחרי הקורס?</h3>
+    <p>הקוד והתשתיות נשארים בשליטתכם. אתם מחליטים אם לפרסם את הפרויקט ואם להמשיך להפעיל אותו.</p>
+    <div class="note">
+      <p><b>יפורסם בנפרד לפני פתיחת הקורס:</b> תקציב חודשי מומלץ, לוח זמנים מעשי ופרטי מודל הנתונים.</p>
+    </div>
+  </section>
+
+  <section id="glossary">
+    <h2>מילון קצר</h2>
+    <dl class="gloss">
+      <dt>PRD</dt><dd>Product Requirements Document. מסמך אפיון שמתאר מה המוצר צריך לעשות ולמי.</dd>
+      <dt>MVP</dt><dd>Minimum Viable Product. הגרסה הקטנה ביותר של המוצר שכבר עובדת ונותנת ערך.</dd>
+      <dt>Backend</dt><dd>צד השרת: הלוגיקה, הנתונים וההרשאות שהמשתמש לא רואה.</dd>
+      <dt>Frontend</dt><dd>צד המשתמש: המסכים שרואים ולוחצים עליהם בדפדפן.</dd>
+      <dt>RLS</dt><dd>Row Level Security. כלל במסד הנתונים שקובע אילו שורות כל משתמש רשאי לראות.</dd>
+      <dt>Migration</dt><dd>קובץ שמתעד שינוי במבנה מסד הנתונים, כך שאפשר לשחזר אותו בכל סביבה.</dd>
+      <dt>CI/CD</dt><dd>Continuous Integration / Continuous Deployment. בדיקות ופריסה שרצות אוטומטית בכל שינוי בקוד.</dd>
+      <dt>E2E</dt><dd>End to End. בדיקה שעוברת על תהליך שלם כמו שמשתמש אמיתי היה עושה אותו.</dd>
+      <dt>ADR</dt><dd>Architecture Decision Record. רשומה קצרה שמתעדת החלטה טכנית ואת הסיבה לה.</dd>
+      <dt>Threat model</dt><dd>מודל איומים: מיפוי של מה שעלול להשתבש במערכת מבחינת אבטחה, ואיפה.</dd>
+      <dt>Prompt injection</dt><dd>ניסיון לגרום למודל שפה לבצע הוראות שהוסתרו בתוך טקסט שהוא קורא.</dd>
+      <dt>Runbook</dt><dd>דף הוראות לטיפול בתקלה: מה בודקים, באיזה סדר, ומה עושים.</dd>
+      <dt>Rollback</dt><dd>חזרה לגרסה הקודמת של המערכת אחרי פריסה שנכשלה.</dd>
+      <dt>recall@k</dt><dd>מדד ל־RAG: באיזה שיעור מהשאלות הקטע הנכון נמצא בין k הקטעים שנשלפו.</dd>
+      <dt>LLM</dt><dd>Large Language Model. מודל שפה גדול, כמו Claude.</dd>
+      <dt>RAG</dt><dd>Retrieval-Augmented Generation. המודל מקבל קטעים רלוונטיים מהמסמכים שלכם ועונה על סמך המידע הזה.</dd>
+      <dt>Agent</dt><dd>סוכן: מודל שפה שמחליט אילו פעולות לבצע ומפעיל כלים כדי להשלים משימה.</dd>
+      <dt>MCP</dt><dd>Model Context Protocol. תקן שמאפשר לחבר כלים ומקורות מידע למודל שפה.</dd>
+      <dt>ML</dt><dd>Machine Learning. למידת מכונה: מודל שלומד דפוסים מנתונים.</dd>
+      <dt>YOLO</dt><dd>You Only Look Once. משפחת מודלים לזיהוי עצמים בתמונה ובווידאו.</dd>
+    </dl>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">הפרויקט המתגלגל, תוכנית AI Developer. מסמך סיכום לסטודנטים.</div>
+</footer>
+
+<script>
+(function () {
+  var KEY = "rolling-project-checklist";
+  var boxes = document.querySelectorAll("#checklist input");
+  var progress = document.getElementById("progress");
+  var saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { saved = []; }
+  function update() {
+    var done = 0, state = [];
+    boxes.forEach(function (b) { state.push(b.checked); if (b.checked) done++; });
+    progress.textContent = done + " מתוך " + boxes.length + " מוכנים להגשה";
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  boxes.forEach(function (b, i) {
+    b.checked = !!saved[i];
+    b.addEventListener("change", update);
+  });
+  update();
+})();
+</script>
+</body>
+</html>
