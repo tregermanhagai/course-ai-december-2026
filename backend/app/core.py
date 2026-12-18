@@ -19,6 +19,8 @@ class Settings(BaseSettings):
     supabase_url: str
     supabase_publishable_key: str
     supabase_secret_key: SecretStr
+    # Addresses of the frontend that browsers may call this API from, separated by commas.
+    frontend_origins: str = "http://127.0.0.1:5500,http://localhost:5500"
 
 
 settings = Settings()

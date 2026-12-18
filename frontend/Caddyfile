@@ -1,0 +1,23 @@
+# PORT comes from Railway. API_URL is the backend's public address, without a slash at the end.
+{
+	admin off
+	auto_https off
+}
+
+:{$PORT:8080} {
+	root * /srv
+	header {
+		Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src {$API_URL}; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		Cache-Control no-cache
+		-Server
+	}
+	handle /config.js {
+		header Content-Type "text/javascript; charset=utf-8"
+		respond `window.API_URL = "{$API_URL}";`
+	}
+	handle {
+		file_server
+	}
+}
