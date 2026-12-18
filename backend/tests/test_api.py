@@ -166,6 +166,43 @@ def test_employee_updates_only_status_and_note(world, setup_job):
     world["yossi"].call("PATCH", path, 403, status="cancelled")
 
 
+def test_employee_sees_customer_only_while_a_task_is_open(world, setup_job):
+    avi, yossi, customer = world["avi"], world["yossi"], setup_job["customer"]
+    first, second = (f"/tasks/{setup_job['tasks'][i]['id']}" for i in (1, 2))
+    headers = {**PUBLIC_HEADERS, **yossi.headers}
+
+    def assert_access(allowed):
+        expected = [customer["id"]] if allowed else []
+        assert [c["id"] for c in yossi.call("GET", "/customers")] == expected
+        yossi.call("GET", f"/customers/{customer['id']}", 200 if allowed else 404)
+        assert bool(yossi.call("GET", first)["customer"]) == allowed  # the task itself stays visible
+        # The same, going around the API straight to the database.
+        rows = httpx.get(f"{settings.supabase_url}/rest/v1/customers?select=id", headers=headers).json()
+        assert [r["id"] for r in rows] == expected
+
+    avi.call("PATCH", first, status="todo")
+    avi.call("PATCH", second, assigned_to=yossi.id)
+    assert_access(True)
+    yossi.call("PATCH", first, status="in_progress")
+    yossi.call("PATCH", second, status="done")
+    assert_access(True)  # one task is still open
+    yossi.call("PATCH", first, status="done")
+    assert_access(False)
+    # An employee cannot reopen a finished task to get the access back.
+    for status in ("todo", "in_progress"):
+        yossi.call("PATCH", first, 403, status=status)
+        direct = httpx.patch(f"{settings.supabase_url}/rest/v1/tasks?id=eq.{first.split('/')[-1]}",
+                             headers=headers, json={"status": status})
+        assert direct.status_code == 403
+    assert_access(False)
+    yossi.call("PATCH", first, employee_note="הערה אחרי סיום")  # the note can still be edited
+    avi.call("PATCH", first, status="cancelled")
+    assert_access(False)
+    avi.call("PATCH", first, status="todo")
+    assert_access(True)
+    avi.call("GET", f"/customers/{customer['id']}")  # the admin is not limited
+
+
 def test_maintenance_visits(world, setup_job):
     avi = world["avi"]
     request = avi.call("POST", "/requests", customer_id=setup_job["customer"]["id"], type="maintenance",

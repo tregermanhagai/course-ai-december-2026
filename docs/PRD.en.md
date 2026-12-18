@@ -39,7 +39,7 @@ According to the course background story, requests arrive by Telegram, phone and
 | Data | Admin | Employee |
 |---|---|---|
 | Users | Create, update, deactivate | Own profile, read only |
-| Customers | Full | Read, only customers where they have a task |
+| Customers | Full | Read, only customers where they have an open task |
 | Requests, including budget | Full | No access |
 | Price list | Full | No access |
 | Quotes and quote lines | Full | No access |
@@ -171,7 +171,7 @@ There are no screens at this stage. The system is used and tested through the AP
 | FR-11 | Open a maintenance agreement | Only from an approved maintenance quote. Can be paused, resumed and ended. |
 | FR-12 | Create monthly visits | An agreement with 2 visits creates 2 tasks. A second run creates 0. |
 | FR-13 | Tasks | The admin creates, assigns, schedules and cancels tasks. |
-| FR-14 | Employee work | Employees see only their own tasks and update only the status and work note. |
+| FR-14 | Employee work | Employees see only their own tasks and update only the status and work note. Only the admin reopens a finished task. |
 
 **Default setup tasks [Assumption]:** site preparation, irrigation, rockery and paving, planting and pots, inspection and handover. Avi can change them.
 
