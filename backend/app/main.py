@@ -8,6 +8,7 @@ from contextlib import asynccontextmanager
 import httpx
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app import business, users
@@ -45,6 +46,12 @@ async def log_request(request: Request, call_next):
     logger.info(json.dumps(entry))
     response.headers["X-Request-ID"] = entry["request_id"]
     return response
+
+
+# Added last, so it wraps everything above and error answers reach the frontend too.
+# No cookies are used: the frontend sends the token in the Authorization header.
+app.add_middleware(CORSMiddleware, allow_origins=[o.strip() for o in settings.frontend_origins.split(",") if o.strip()],
+                   allow_methods=["GET", "POST", "PATCH"], allow_headers=["Authorization", "Content-Type"])
 
 
 @app.exception_handler(RequestValidationError)

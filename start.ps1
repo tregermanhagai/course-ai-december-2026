@@ -1,4 +1,4 @@
-# Starts the backend locally and opens the API docs page.
+# Starts the backend and the frontend locally and opens the website.
 # Run from the project folder: .\start.ps1
 $ErrorActionPreference = "Stop"
 $backend = Join-Path $PSScriptRoot "backend"
@@ -13,12 +13,17 @@ if (-not (Test-Path (Join-Path $backend ".env"))) {
     exit 1
 }
 
+Write-Host "Site: http://127.0.0.1:5500"
 Write-Host "API:  http://127.0.0.1:8000"
 Write-Host "Docs: http://127.0.0.1:8000/docs"
 Write-Host "Demo logins: backend\.env.demo-accounts"
 Write-Host "Press Ctrl+C to stop."
 
-Start-Job { Start-Sleep 2; Start-Process "http://127.0.0.1:8000/docs" } | Out-Null
+Start-Job { Start-Sleep 2; Start-Process "http://127.0.0.1:5500" } | Out-Null
+$site = Start-Process $python -ArgumentList '-m', 'http.server', '5500', '--bind', '127.0.0.1', '--directory', "`"$(Join-Path $PSScriptRoot 'frontend')`"" -PassThru -WindowStyle Hidden
 Push-Location $backend
 try { & $python -m uvicorn app.main:app --reload }
-finally { Pop-Location }
+finally {
+    Pop-Location
+    Stop-Process -Id $site.Id -ErrorAction SilentlyContinue
+}
